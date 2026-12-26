@@ -69,6 +69,11 @@ h1 .accent{color:var(--orange-dark)}
   border-radius:22px;border:3px solid var(--orange);box-shadow:0 18px 44px rgba(10,18,32,.16)}
 .caption{color:var(--slate);font-size:.85rem;text-align:center;margin:12px 4px 0}
 
+/* Presenter */
+.presenter-media{margin:0 auto;width:min(760px,100%)}
+.presenter-media video{width:100%;aspect-ratio:16/9;display:block;background:#000;
+  border-radius:22px;border:3px solid var(--orange);box-shadow:0 18px 44px rgba(10,18,32,.16)}
+
 /* Stamp demo */
 .ba-wrap{position:relative;overflow:hidden;border-radius:20px;border:1px solid var(--border);
   box-shadow:0 14px 36px rgba(10,18,32,.12);background:#000}
@@ -155,6 +160,19 @@ footer p{margin:6px 0}
       </figure>
     </div>
   </header>
+
+  <!-- PRESENTER -->
+  <section id="presenter">
+    <h2>Why we built iPruf.</h2>
+    <p class="lede">Good techs were spending their evenings writing reports instead of being home. 28 seconds on what we did about it.</p>
+    <figure class="presenter-media">
+      <video controls preload="metadata" poster="assets/videos/ipruf-presenter-poster.jpg" playsinline>
+        <source src="assets/videos/ipruf-presenter.mp4" type="video/mp4">
+        Your browser does not support video. <a href="assets/videos/ipruf-presenter.mp4">Watch the video</a>
+      </video>
+      <figcaption class="caption">Presented by an AI-generated spokesperson.</figcaption>
+    </figure>
+  </section>
 
   <!-- 2 · STAMP DEMO -->
   <section id="stamp">
