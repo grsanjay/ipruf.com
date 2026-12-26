@@ -3,283 +3,289 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>iPruf — Stamped Photo Proof. AI-Written Reports.</title>
-<meta name="description" content="iPruf: one app, nine trades. Stamped photo proof + AI reports for contractors, cleaners, roofers, service techs and property crews. From $9.99/mo.">
+<title>iPruf — Job Photos In. Customer Report Out.</title>
+<meta name="description" content="iPruf: one app, ten trade templates. Stamped photo proof + AI-drafted reports for contractors, HVAC techs, roofers and field crews. From $9.99/mo.">
 <link rel="canonical" href="https://ipruf.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="iPruf">
 <meta property="og:title" content="iPruf — Captured. Stamped. Sent.">
-<meta property="og:description" content="Stamped photo proof + AI-written reports for field crews. By VRITAS LLC. From $9.99/mo.">
+<meta property="og:description" content="Job photos in. Customer report out. Stamped photo proof + AI-drafted reports for field crews. From $9.99/mo.">
 <meta property="og:url" content="https://ipruf.com/">
-<meta property="og:image" content="https://ipruf.com/assets/video-poster.jpg">
+<meta property="og:image" content="https://ipruf.com/assets/videos/job-photos-to-report-60-seconds.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"iPruf","url":"https://ipruf.com/","email":"support@ipruf.com","description":"Stamped photo proof and AI-written reports for field crews.","parentOrganization":{"@type":"Organization","name":"VRITAS LLC"},"address":{"@type":"PostalAddress","addressLocality":"Santa Clara","addressRegion":"CA","addressCountry":"US"}}
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","name":"iPruf","url":"https://ipruf.com/","email":"support@ipruf.com","description":"Stamped photo proof and AI-drafted reports for field crews.","parentOrganization":{"@type":"Organization","name":"VRITAS LLC"},"address":{"@type":"PostalAddress","addressLocality":"Santa Clara","addressRegion":"CA","addressCountry":"US"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Do I need an iCloud account?","acceptedAnswer":{"@type":"Answer","text":"Yes. Your jobs live in your own iCloud account — there is no iPruf server and we never see your photos."}},
+{"@type":"Question","name":"Why do I need my own OpenAI key for the AI?","acceptedAnswer":{"@type":"Answer","text":"So your data and your costs stay yours. The key stays in your phone's Keychain, iPruf never sees it, and OpenAI bills you directly, only for what you use."}},
+{"@type":"Question","name":"Does iPruf certify my work?","acceptedAnswer":{"@type":"Answer","text":"No — by design. iPruf records what was captured, when and where. It never issues pass/fail judgments, certifications or valuations."}},
+{"@type":"Question","name":"What languages does it speak?","acceptedAnswer":{"@type":"Answer","text":"English and Spanish, set independently for app screens, voice-note transcription and report language."}},
+{"@type":"Question","name":"What happens if I cancel?","acceptedAnswer":{"@type":"Answer","text":"Nothing is deleted — your jobs stay in your iCloud. Resubscribe any time and pick up where you left off."}}
+]}]}
 </script>
-<link rel="stylesheet" href="style.css">
+<style>
+:root{
+  --ink:#0A1220; --orange:#F97316; --orange-dark:#EA580C;
+  --bg:#FFFBF5; --card:#FFFFFF; --mist:#ECFDF5;
+  --slate:#475569; --border:#E2E8F0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--orange-dark)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:56px 0 8px}
+h2{font-size:clamp(1.6rem,3.4vw,2.2rem);line-height:1.15;margin:0 0 10px;letter-spacing:-.02em}
+.lede{color:var(--slate);font-size:1.08rem;margin:0 0 24px;max-width:640px}
+
+/* Header */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.wordmark{font-size:1.5rem;font-weight:800;letter-spacing:-.03em;color:var(--ink);text-decoration:none}
+.wordmark .dot{color:var(--orange)}
+.topbar .mini-cta{font-weight:700;text-decoration:none;font-size:.95rem}
+
+/* Hero */
+.hero{padding:28px 0 20px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+.eyebrow{display:inline-block;background:var(--mist);color:#065F46;font-weight:700;font-size:.82rem;
+  letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:18px}
+h1{font-size:clamp(2.5rem,6vw,4.3rem);line-height:1.02;letter-spacing:-.03em;margin:0 0 18px}
+h1 .accent{color:var(--orange-dark)}
+.sub{color:var(--slate);font-size:clamp(1.05rem,2vw,1.25rem);margin:0 0 26px;max-width:560px}
+.price{font-size:1.1rem;margin:0 0 14px}
+.price strong{color:var(--orange-dark)}
+.cta-btn{display:inline-block;background:var(--orange);color:#fff;font-weight:700;font-size:1.08rem;
+  padding:15px 34px;border-radius:999px;text-decoration:none;
+  box-shadow:0 8px 22px rgba(249,115,22,.35);transition:background .15s ease,transform .15s ease}
+.cta-btn:hover{background:var(--orange-dark);transform:translateY(-1px)}
+.small{color:var(--slate);font-size:.9rem;margin:14px 0 0}
+.flow{margin:34px 0 0;font-weight:800;letter-spacing:.02em;font-size:1.05rem}
+.flow span{color:var(--orange-dark)}
+.hero-media{justify-self:center;width:min(340px,100%)}
+.hero-media video{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#000;
+  border-radius:22px;border:3px solid var(--orange);box-shadow:0 18px 44px rgba(10,18,32,.16)}
+.caption{color:var(--slate);font-size:.85rem;text-align:center;margin:12px 4px 0}
+
+/* Stamp demo */
+.ba-wrap{position:relative;overflow:hidden;border-radius:20px;border:1px solid var(--border);
+  box-shadow:0 14px 36px rgba(10,18,32,.12);background:#000}
+.ba-wrap img{display:block;width:100%;height:auto}
+.ba-before{position:absolute;inset:0}
+.ba-before img{height:100%;object-fit:cover}
+.ba-divider{position:absolute;top:0;bottom:0;width:3px;background:var(--orange);transform:translateX(-50%);pointer-events:none}
+.ba-wrap input[type=range]{position:absolute;left:4%;right:4%;bottom:16px;width:92%;accent-color:var(--orange);height:28px;cursor:ew-resize}
+.ba-tag{position:absolute;top:14px;background:rgba(10,18,32,.82);color:#fff;padding:5px 12px;border-radius:999px;font-size:.82rem;font-weight:600}
+.before-tag{left:14px}.after-tag{right:14px;background:var(--orange)}
+
+/* Trades */
+.trades{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.trade{background:var(--card);border:1px solid var(--border);border-top:5px solid var(--c,#64748B);
+  border-radius:14px;padding:16px 14px}
+.trade h3{margin:0 0 4px;font-size:1rem;letter-spacing:-.01em}
+.trade p{margin:0;color:var(--slate);font-size:.9rem}
+
+/* Plans */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+.plan{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:26px 22px;display:flex;flex-direction:column}
+.plan.pro{border:2px solid var(--orange);box-shadow:0 14px 34px rgba(249,115,22,.16)}
+.plan .tag{align-self:flex-start;background:var(--mist);color:#065F46;font-weight:700;font-size:.78rem;
+  letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-bottom:12px}
+.plan.pro .tag{background:#FFF7ED;color:var(--orange-dark)}
+.plan h3{margin:0;font-size:1.15rem}
+.plan .amount{font-size:2rem;font-weight:800;letter-spacing:-.02em;margin:8px 0 14px}
+.plan .amount small{font-size:.95rem;font-weight:600;color:var(--slate)}
+.plan ul{margin:0;padding:0;list-style:none;color:var(--slate);font-size:.96rem}
+.plan li{padding:5px 0 5px 24px;position:relative}
+.plan li::before{content:"✓";position:absolute;left:0;color:var(--orange-dark);font-weight:800}
+.founding{text-align:center;font-weight:700;margin:26px 0 6px}
+.plans-note{text-align:center;color:var(--slate);margin:0}
+
+/* FAQ */
+.faq details{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 20px;margin:10px 0}
+.faq summary{cursor:pointer;font-weight:700;font-size:1.02rem;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";float:right;color:var(--orange-dark);font-weight:800}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:10px 0 2px;color:var(--slate)}
+
+/* Footer */
+footer{margin-top:64px;padding:36px 0 48px;border-top:1px solid var(--border);color:var(--slate);font-size:.94rem}
+footer .links{margin:0 0 14px}
+footer .links a{font-weight:600;text-decoration:none;margin-right:18px}
+footer p{margin:6px 0}
+
+@media(max-width:860px){
+  .hero-grid{grid-template-columns:1fr;gap:30px}
+  .hero-media{width:min(320px,88%)}
+  .trades{grid-template-columns:repeat(2,1fr)}
+  .plans{grid-template-columns:1fr}
+  section{padding-top:44px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cta-btn{transition:none}}
+</style>
 </head>
 <body>
-<header>
-  <img src="ipruf-logo.jpg" alt="iPruf — AI + Stamped Workflow" class="logo">
-  <h1>Captured. Stamped. Sent.</h1>
-  <p class="sub">From job photos to a customer report in 60 seconds.<br>Built for HVAC techs, roofers and contractors first — one app, ten trade templates. Pick your trade, iPruf adapts.</p>
-  <p class="price">From <strong>$9.99/mo</strong></p>
-  <p><a class="cta-btn" href="mailto:support@ipruf.com?subject=iPruf%20early%20access&amp;body=Please%20add%20me%20to%20the%20iPruf%20launch%20list.%0A%0AMy%20trade%3A%20">Get Early Access</a></p>
-  <p class="small">Founding Pricing is locked for early users. The button opens an email to us — no form, no third party.</p>
-  <p class="small">By VRITAS LLC • Santa Clara, California • <a href="mailto:support@ipruf.com">support@ipruf.com</a></p>
-</header>
+<div class="wrap">
 
-<section>
-  <h2>How it works</h2>
-  <p>The whole job, documented before you leave the driveway.</p>
-  <ol class="steps">
-    <li><strong>Capture</strong> — start the job with a short form, then photo, annotation, voice note, optional crew selfie</li>
-    <li><strong>Stamp</strong> — date/time, GPS and a Google-Maps QR on every exported photo, using the phone's time and location at capture. Original untouched. Imported photos are labeled “Imported” with the import time and place.</li>
-    <li><strong>AI</strong> — turns your photos and voice notes into a clean customer report. You approve before sending.</li>
-    <li><strong>Send</strong> — branded PDF with the stamped photos attached.</li>
-  </ol>
-</section>
-
-<section id="watch">
-  <h2>Watch the workflow</h2>
-  <p>Real HVAC work, start to finish. Showing the workflow matters more than explaining the technology — under a minute each.</p>
-  <div class="vid-grid">
-    <div class="vid-card">
-      <video controls preload="metadata" poster="assets/videos/hvac-stop-writing-reports.jpg" class="hero-video">
-        <source src="assets/videos/hvac-stop-writing-reports.mp4" type="video/mp4">
-        Your browser does not support video. <a href="assets/videos/hvac-stop-writing-reports.mp4">Download the video</a>
-      </video>
-      <h3>HVAC technicians: Stop writing service reports manually.</h3>
-      <p>Three photos, one voice note, one approved PDF — no report writing at 8 p.m.</p>
+  <!-- 1 · HERO -->
+  <header class="hero">
+    <div class="topbar">
+      <a class="wordmark" href="#">iPruf<span class="dot">.</span></a>
+      <a class="mini-cta" href="mailto:support@ipruf.com?subject=iPruf%20early%20access&amp;body=Please%20add%20me%20to%20the%20iPruf%20launch%20list.%0A%0AMy%20trade%3A%20">Get Early Access →</a>
     </div>
-    <div class="vid-card">
-      <video controls preload="metadata" poster="assets/videos/job-photos-to-report-60-seconds.jpg" class="hero-video">
-        <source src="assets/videos/job-photos-to-report-60-seconds.mp4" type="video/mp4">
-        Your browser does not support video. <a href="assets/videos/job-photos-to-report-60-seconds.mp4">Download the video</a>
-      </video>
-      <h3>From job photos to customer report in 60 seconds.</h3>
-      <p>Create, capture, data plate, voice note, approve, send — the entire process.</p>
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Captured. Stamped. Sent.</span>
+        <h1>Job photos in.<br>Customer report out.<br><span class="accent">60 seconds.</span></h1>
+        <p class="sub">iPruf stamps every photo with time, GPS and a map QR, then AI drafts the report from your photos and voice notes. You approve. You send. Built for HVAC techs, roofers and contractors first — one app, ten trade templates.</p>
+        <p class="price">From <strong>$9.99/mo</strong></p>
+        <a class="cta-btn" href="mailto:support@ipruf.com?subject=iPruf%20early%20access&amp;body=Please%20add%20me%20to%20the%20iPruf%20launch%20list.%0A%0AMy%20trade%3A%20">Get Early Access</a>
+        <p class="small">Founding Pricing is locked for early users. The button opens an email to us — no form, no third party.</p>
+        <p class="flow">Capture <span>→</span> Stamp <span>→</span> AI <span>→</span> Send</p>
+      </div>
+      <figure class="hero-media" style="margin:0">
+        <video controls preload="metadata" poster="assets/videos/job-photos-to-report-60-seconds.jpg" playsinline>
+          <source src="assets/videos/job-photos-to-report-60-seconds.mp4" type="video/mp4">
+          Your browser does not support video. <a href="assets/videos/job-photos-to-report-60-seconds.mp4">Watch the 60-second walkthrough</a>
+        </video>
+        <figcaption class="caption">Rendered walkthrough with real trade photos — not a screen recording.</figcaption>
+      </figure>
     </div>
-    <div class="vid-card">
-      <video controls preload="metadata" poster="assets/videos/document-hvac-repairs-iphone.jpg" class="hero-video">
-        <source src="assets/videos/document-hvac-repairs-iphone.mp4" type="video/mp4">
-        Your browser does not support video. <a href="assets/videos/document-hvac-repairs-iphone.mp4">Download the video</a>
-      </video>
-      <h3>Document HVAC repairs with your iPhone.</h3>
-      <p>Before-and-after photographs and the approved, acknowledged report.</p>
+  </header>
+
+  <!-- 2 · STAMP DEMO -->
+  <section id="stamp">
+    <h2>Every photo carries its proof.</h2>
+    <p class="lede">Drag the slider. Date, time, GPS and a Google-Maps QR on every exported photo — the original stays untouched, and imported photos are labeled “Imported.”</p>
+    <div class="ba-wrap">
+      <img src="assets/demo-after.jpg" alt="Job photo stamped with date, time, GPS and a map QR code">
+      <div class="ba-before" id="baBefore"><img src="assets/demo-before.jpg" alt="Original unstamped job photo"></div>
+      <div class="ba-divider" id="baDivider"></div>
+      <span class="ba-tag before-tag">Before</span><span class="ba-tag after-tag">Stamped</span>
+      <input type="range" min="0" max="100" value="55" id="baRange" aria-label="Before and stamped photo comparison slider">
     </div>
-  </div>
-  <p class="note">Rendered walkthroughs of the iPruf workflow with real trade photos — not screen recordings. The full tutorial is below.</p>
-</section>
+  </section>
 
-<section id="faq" class="faq">
-  <h2>Questions, answered</h2>
-  <details><summary>How does iPruf work?</summary><p>You capture photos and voice notes on the job. iPruf stamps every exported photo with the date, time, GPS location and a Google-Maps QR code — the original photo is never modified. With AI Pro, your notes become a clean customer report that you approve and send as a PDF. Captured. Stamped. Sent.</p></details>
-  <details><summary>Which trades does it cover?</summary><p>Ten templates: Contractors, Service Techs, Roofers, Cleaners, Property, Site Teams, Delivery, Process Servers and Punch Lists — plus a General template for any other field work. Pick yours when you start, switch any time in Settings. Every job keeps the template it started with.</p></details>
-  <details><summary>Do I need an iCloud account?</summary><p>Yes. Your jobs live in your own iCloud account — there is no iPruf server and we never see your photos. iCloud is also what makes the free tier fair: 3 free jobs per Apple ID, and they don’t reset if you delete and reinstall the app.</p></details>
-  <details><summary>How does the free tier work?</summary><p>Your first 3 jobs are full-featured, with clean PDF export. After that you can keep capturing and viewing in the app; exporting waits until you subscribe. And when you subscribe, your free count resets — if you later cancel, you get a fresh 3.</p></details>
-  <details><summary>Basic or AI Pro — what’s the difference?</summary><p><strong>Basic $9.99/mo</strong>: unlimited jobs, stamped photos, annotation, voice notes, checklists, customer sign-off, scheduling and period reports, clean PDFs with a small “Made with iPruf” footer. <strong>AI Pro $19.99/mo</strong> adds AI-drafted reports from your photos and voice notes, your own custom AI instructions, AI period summaries — and reports that carry only your brand, no iPruf footer. Both are Founding Pricing, locked for early users while we grow.</p></details>
-  <details><summary>Why do I need my own OpenAI key for the AI?</summary><p>So your data and your costs stay yours. You add your key once (about 3 minutes — step-by-step on the Support page). It stays in your phone’s Keychain, iPruf never sees it, and OpenAI bills you directly, only for what you use. Nothing is sent to AI without your consent.</p></details>
-  <details><summary>Does iPruf certify or verify my work?</summary><p>No — by design. iPruf records what was captured, when and where. It never issues pass/fail judgments, certifications or valuations. Your customer gets a clear, time-stamped record — not a verdict.</p></details>
-  <details><summary>Can my customer sign off on a report?</summary><p>Yes. They can review and sign on your phone, or confirm later with the approval code that travels with the report. The record reads “Customer acknowledged receipt of this report” — a receipt record that settles most “I never got it” disputes.</p></details>
-  <details><summary>What languages does it speak?</summary><p>English and Spanish — and the two are independent: app screens, voice-note transcription and the report language are each set separately. Your crew can work in Spanish and send the customer an English report.</p></details>
-  <details><summary>What happens if I cancel?</summary><p>Nothing is deleted and nothing is held hostage — your jobs stay in your iCloud. Resubscribe any time and you pick up right where you left off.</p></details>
-</section>
+  <!-- 3 · NINE TRADES -->
+  <section id="trades">
+    <h2>One app. Nine trades. Plus yours.</h2>
+    <p class="lede">Pick your trade when you start — checklists, report titles and AI style follow it. Switch any time; every job keeps the template it started with.</p>
+    <div class="trades">
+      <div class="trade" style="--c:#EA580C"><h3>Contractors</h3><p>Daily jobsite AI reports</p></div>
+      <div class="trade" style="--c:#2563EB"><h3>Service Techs</h3><p>Service visits, data-plate summaries</p></div>
+      <div class="trade" style="--c:#925F39"><h3>Roofers</h3><p>Roof photo AI reports</p></div>
+      <div class="trade" style="--c:#16A34A"><h3>Cleaners</h3><p>Before/after cleaning proof</p></div>
+      <div class="trade" style="--c:#9333EA"><h3>Property</h3><p>Move-in/out condition reports</p></div>
+      <div class="trade" style="--c:#334155"><h3>Site Teams</h3><p>Site observation AI reports</p></div>
+      <div class="trade" style="--c:#DC2626"><h3>Delivery</h3><p>Proof of delivery + signature</p></div>
+      <div class="trade" style="--c:#92400E"><h3>Process Servers</h3><p>Stamped attempt logs</p></div>
+      <div class="trade" style="--c:#0F766E"><h3>Punch Lists</h3><p>Room-by-room punch lists</p></div>
+      <div class="trade" style="--c:#64748B"><h3>General</h3><p>Any other field work</p></div>
+    </div>
+  </section>
 
-<section>
-  <h2>One app, nine trades</h2>
-  <p>Download one app. Pick your trade when you start, and iPruf loads that trade’s checklists, report titles and AI style. Do more than one kind of work? Switch templates any time — every job keeps the template it started with. Don’t see your trade? The <strong>General</strong> template covers any field work.</p>
-  <div class="apps">
-    <div class="app contractor"><h3>iPruf for Contractors</h3><p>Daily jobsite reports with AI Daily Report.</p></div>
-    <div class="app service"><h3>iPruf for Service Techs</h3><p>Service visit reports with AI Plate Reader Summary.</p></div>
-    <div class="app roof"><h3>iPruf for Roofers</h3><p>Roof photo reports with AI Roof Report.</p></div>
-    <div class="app cleaning"><h3>iPruf for Cleaners</h3><p>Before/after proof with AI Clean Report.</p></div>
-    <div class="app property"><h3>iPruf for Property</h3><p>Move-in/out condition reports with AI Compare.</p></div>
-    <div class="app site"><h3>iPruf for Site Teams</h3><p>Site observation reports for architects &amp; engineers — AI Site Report.</p></div>
-    <div class="app delivery"><h3>iPruf for Delivery</h3><p>Proof of delivery with photo, signature &amp; AI Delivery Summary.</p></div>
-    <div class="app serve"><h3>iPruf for Process Servers</h3><p>GPS/time-stamped attempt logs — AI Attempt Summary.</p></div>
-    <div class="app punch"><h3>iPruf for Punch Lists</h3><p>Walkthrough punch lists by room &amp; trade — AI Punch List.</p></div>
-  </div>
-  <p class="note">Basic $9.99/mo • AI Pro $19.99/mo — Founding Pricing, locked for early users. Free tier: 3 jobs. App + reports in English &amp; Spanish.</p>
-</section>
+  <!-- 4 · PLANS -->
+  <section id="plans">
+    <h2>Priced for the crew, not the office.</h2>
+    <p class="lede">Built for owner-operators and small crews — the person capturing is the person sending. No dispatcher dashboard, no shared workspace.</p>
+    <div class="plans">
+      <div class="plan">
+        <span class="tag">Start free</span>
+        <h3>Free</h3>
+        <p class="amount">$0</p>
+        <ul>
+          <li>3 jobs, full export</li>
+          <li>Stamped photos + PDF</li>
+          <li>Then view-only, SAMPLE previews</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <span class="tag">The essentials</span>
+        <h3>Basic</h3>
+        <p class="amount">$9.99<small>/mo</small></p>
+        <ul>
+          <li>Unlimited jobs, clean PDF export</li>
+          <li>Stamped photos, annotation, voice notes</li>
+          <li>Checklists, sign-off, scheduling, period reports</li>
+        </ul>
+      </div>
+      <div class="plan pro">
+        <span class="tag">AI does the writing</span>
+        <h3>AI Pro</h3>
+        <p class="amount">$19.99<small>/mo</small></p>
+        <ul>
+          <li>Everything in Basic</li>
+          <li>AI-drafted reports from photos + voice notes</li>
+          <li>Your custom AI instructions, AI period summaries</li>
+          <li>Your brand only — no iPruf footer</li>
+        </ul>
+      </div>
+    </div>
+    <p class="founding">Founding Pricing — locked for early users while we grow.</p>
+    <p class="plans-note">Your own OpenAI key. Your iCloud. No iPruf server in the middle.</p>
+  </section>
 
-<section id="plans">
-  <h2>Plans</h2>
-  <ul>
-    <li><strong>Free</strong> — 3 jobs with full export. After that: view-only in the app, SAMPLE-watermarked previews.</li>
-    <li><strong>Basic $9.99/mo</strong> — unlimited jobs, clean PDF export, stamped photos, annotation, voice notes, checklists, customer acceptance/sign-off, scheduling and period reports.</li>
-    <li><strong>AI Pro $19.99/mo</strong> — everything in Basic, plus AI-drafted customer reports from your photos and voice notes, custom AI instructions, AI period summaries, and your branding only (no iPruf footer).</li>
-  </ul>
-  <p class="note">Built for owner-operators and small crews where the person capturing is the person sending the report. No dispatcher dashboard, no shared office workspace — by design, your jobs stay in your own iCloud.</p>
-</section>
+  <!-- 5 · FAQ -->
+  <section id="faq" class="faq">
+    <h2>Questions, answered.</h2>
+    <details><summary>Do I need an iCloud account?</summary>
+      <p>Yes. Your jobs live in your own iCloud account — there is no iPruf server and we never see your photos. iCloud also keeps the free tier fair: 3 free jobs per Apple ID, and they don’t reset if you delete and reinstall.</p></details>
+    <details><summary>Why do I need my own OpenAI key?</summary>
+      <p>So your data and your costs stay yours. Add it once (about 3 minutes — step-by-step on the <a href="support.html">Support page</a>). It stays in your phone’s Keychain, iPruf never sees it, and OpenAI bills you directly, only for what you use. Nothing is sent to AI without your consent.</p></details>
+    <details><summary>Does iPruf certify my work?</summary>
+      <p>No — by design. iPruf records what was captured, when and where. It never issues pass/fail judgments, certifications or valuations. Your customer gets a clear, time-stamped record — not a verdict.</p></details>
+    <details><summary>What languages does it speak?</summary>
+      <p>English and Spanish — set independently for app screens, voice-note transcription and report language. Your crew can work in Spanish and send the customer an English report.</p></details>
+    <details><summary>What happens if I cancel?</summary>
+      <p>Nothing is deleted and nothing is held hostage — your jobs stay in your iCloud. Resubscribe any time and pick up right where you left off.</p></details>
+  </section>
 
-<section>
-  <h2>What AI Pro adds</h2>
-  <ul>
-    <li><strong>Your words, your format</strong> — custom AI report instructions. Tell the AI once how you like your reports written — bulleted checklist, materials used at the end — and every draft follows it.</li>
-    <li><strong>Your brand only</strong> — AI Pro removes the “Made with iPruf” footer. The report your customer gets carries your company name, front to back.</li>
-    <li><strong>Import up to 20 photos at once</strong> — in every plan: camera-roll photos join the job in one pick, stamped “Imported” with the import time and place. No back-dating, ever.</li>
-  </ul>
-  <p class="note">AI Pro uses your own OpenAI key — a one-time, ~3-minute setup in the app. The key stays in your phone’s Keychain, iPruf never sees it, and OpenAI bills you directly for what you use. Custom AI instructions are saved in your own iCloud, so they follow you across your devices — still no iPruf server.</p>
-</section>
+  <!-- 6 · FOOTER -->
+  <footer>
+    <p class="links">
+      <a href="support.html">Support</a>
+      <a href="ipruf-terms.html">Terms of Use</a>
+      <a href="ipruf-privacy-policy.html">Privacy Policy</a>
+    </p>
+    <p><strong>iPruf is a product of VRITAS LLC</strong>, Santa Clara, California · <a href="mailto:support@ipruf.com">support@ipruf.com</a></p>
+    <p>iPruf is in pre-launch. This site sells no downloads and collects no payment details; at launch, subscriptions are billed by Apple through the App Store. Your photos and reports stay on your device and in your own iCloud.</p>
+    <p>© 2026 iPruf. Captured. Stamped. Sent.</p>
+  </footer>
 
-
-<nav class="topnav">
-  <a href="#faq">FAQ</a> &nbsp;•&nbsp; <a href="#samples">Sample Reports</a> &nbsp;•&nbsp; <a href="#workflow">Workflow Video</a> &nbsp;•&nbsp; <a href="#company">Company</a> &nbsp;•&nbsp; <a href="support.html">Support</a> &nbsp;•&nbsp; <a href="ipruf-privacy-policy.html">Privacy</a>
-</nav>
-
-<section id="workflow">
-  <h2>See the workflow</h2>
-  <p>Click play. Capture → Stamp → AI → Send. That is what your crew does on every job.</p>
-  <video controls preload="metadata" poster="assets/video-poster.jpg" class="hero-video">
-    <source src="assets/ipruf-workflow.mp4" type="video/mp4">
-    Your browser does not support video. <a href="assets/ipruf-workflow.mp4">Download the workflow video</a>
-  </video>
-  <div class="steps-grid">
-    <img src="assets/workflow/step1.jpg" alt="Step 1 Capture">
-    <img src="assets/workflow/step2.jpg" alt="Step 2 Stamp">
-    <img src="assets/workflow/step3.jpg" alt="Step 3 AI">
-    <img src="assets/workflow/step4.jpg" alt="Step 4 Send">
-  </div>
-</section>
-
-<section id="tutorial">
-  <h2>Full tutorial — learn iPruf end to end</h2>
-  <p>Just under four minutes, the whole app: pick your trade template, start a job in three taps, capture and stamp photos, add voice notes, let AI draft the report, send it, get customer sign-off — plus scheduling and period reports.</p>
-  <video controls preload="metadata" poster="assets/tutorials/ipruf-poster.jpg" class="hero-video">
-    <source src="assets/tutorials/ipruf-tutorial.mp4" type="video/mp4">
-    Your browser does not support video. <a href="assets/tutorials/ipruf-tutorial.mp4">Download the full tutorial</a>
-  </video>
-</section>
-
-<section id="samples">
-  <h2>Sample reports — click to enlarge</h2>
-  <p>Illustrative sample reports built from trade photos — not real customer jobs. Each sample is a trade template inside the one iPruf app. Left is what the crew captures (Basic). Right is the AI-cleaned customer report (AI Pro).</p>
-  <div class="gallery">
-    <a href="assets/samples/contractorproof-sample.jpg" target="_blank"><img src="assets/samples/contractorproof-sample.jpg" alt="Contractor sample report"><span>Contractors — Daily Jobsite Report</span></a>
-    <a href="assets/samples/contractorproof-pro-sample.jpg" target="_blank"><img src="assets/samples/contractorproof-pro-sample.jpg" alt="Contractor AI Pro sample: imported photo stamp and white-label report"><span>Contractors — AI Pro: Imported Photos, Your Brand Only</span></a>
-    <a href="assets/samples/serviceproof-sample.jpg" target="_blank"><img src="assets/samples/serviceproof-sample.jpg" alt="Service tech sample report"><span>Service Techs — Visit Report</span></a>
-    <a href="assets/samples/roofproof-sample.jpg" target="_blank"><img src="assets/samples/roofproof-sample.jpg" alt="Roofer sample report"><span>Roofers — Photo Report</span></a>
-    <a href="assets/samples/cleaningproof-sample.jpg" target="_blank"><img src="assets/samples/cleaningproof-sample.jpg" alt="Cleaning sample report"><span>Cleaners — Service Report</span></a>
-    <a href="assets/samples/propertyproof-sample.jpg" target="_blank"><img src="assets/samples/propertyproof-sample.jpg" alt="Property sample report"><span>Property — Condition Report</span></a>
-    <a href="assets/samples/siteproof-sample.jpg" target="_blank"><img src="assets/samples/siteproof-sample.jpg" alt="Site observation sample report"><span>Architects &amp; Engineers — Site Observation</span></a>
-    <a href="assets/samples/deliveryproof-sample.jpg" target="_blank"><img src="assets/samples/deliveryproof-sample.jpg" alt="Delivery proof sample report"><span>Delivery — Proof of Delivery</span></a>
-    <a href="assets/samples/serveproof-sample.jpg" target="_blank"><img src="assets/samples/serveproof-sample.jpg" alt="Process server sample report"><span>Process Servers — Attempt Log</span></a>
-    <a href="assets/samples/punchproof-sample.jpg" target="_blank"><img src="assets/samples/punchproof-sample.jpg" alt="Punch list sample report"><span>Punch Lists — Room-by-Room Punch List</span></a>
-  </div>
-</section>
-
-<section>
-  <h2>Why crews switch</h2>
-  <ul>
-    <li>When a customer says “you never came,” you have the record — every photo carries the time it was taken, the place, and a map QR.</li>
-    <li>No more writing reports at 8pm — talk, and AI drafts it.</li>
-    <li>Your photos stay in your iCloud. Your AI key stays on your phone. No server in the middle.</li>
-    <li>Record-only by design: captured at, as photographed. Never certified, never pass/fail.</li>
-  </ul>
-</section>
-
-<section id="company">
-  <h2>Company &amp; contact</h2>
-  <p><strong>iPruf is a product of VRITAS LLC</strong>, based in Santa Clara, California. Questions: <a href="mailto:support@ipruf.com">support@ipruf.com</a>.</p>
-  <p>iPruf is in pre-launch. This website does not sell downloads, request passwords, or collect payment-card details. When it launches, subscriptions are billed by Apple through the App Store. Your photos and reports stay on your device and in your own iCloud account.</p>
-  <p><a href="mailto:support@ipruf.com?subject=iPruf%20launch%20list">Join the launch list</a> — tell us your trade and we’ll email you when iPruf opens.</p>
-</section>
-
-<footer>
-  <p><a href="ipruf-privacy-policy.html">Privacy Policy</a> &nbsp;•&nbsp; <a href="ipruf-terms.html">Terms of Use</a> &nbsp;•&nbsp; <a href="support.html">Support</a></p>
-  <p>Made with iPruf — ipruf.com</p>
-  <p class="small">iPruf is a product of VRITAS LLC • Santa Clara, California • <a href="mailto:support@ipruf.com">support@ipruf.com</a></p>
-  <p class="small">© 2026 iPruf. All rights reserved.</p>
-</footer>
-
-<section id="demo">
-  <h2>Try the stamp — live demo</h2>
-  <p>Drag the slider. Left: a normal job photo. Right: the same photo after iPruf stamps it with date, time, GPS and a map QR. The original file stays untouched.</p>
-  <div class="ba-wrap">
-    <img src="assets/demo-after.jpg" alt="Stamped photo with time GPS and QR" class="ba-after">
-    <div class="ba-before" id="baBefore"><img src="assets/demo-before.jpg" alt="Original unstamped photo"></div>
-    <input type="range" min="0" max="100" value="55" id="baRange" aria-label="Before after slider">
-    <span class="ba-tag before-tag">Before</span><span class="ba-tag after-tag">Stamped</span>
-  </div>
-</section>
-
-<section id="language-demo">
-  <h2>Your crew talks. Your customer reads — in their language.</h2>
-  <p>Voice notes become a customer-ready report. Pick the report language:</p>
-  <div class="lang-switch" role="tablist" aria-label="Report language">
-    <button class="lang-btn active" data-lang="en">English</button>
-    <button class="lang-btn" data-lang="es">Español</button>
-  </div>
-  <div class="report-card">
-    <p class="report-label" id="reportLabel">AI Daily Report — draft for your approval</p>
-    <p id="reportText">Work recorded today: framing completed at Level 2, north elevation sheathing in progress. Two items noted for follow-up. Photos stamped at the site with time and location.</p>
-  </div>
-</section>
-
-<section id="finder">
-  <h2>Which trade are you in?</h2>
-  <p>Pick what you do — we will show you your template in the app, and a sample report.</p>
-  <div class="finder-grid">
-    <button class="finder-btn" data-app="iPruf for Contractors" data-sample="assets/samples/contractorproof-sample.jpg">I build / remodel</button>
-    <button class="finder-btn" data-app="iPruf for Service Techs" data-sample="assets/samples/serviceproof-sample.jpg">I service equipment</button>
-    <button class="finder-btn" data-app="iPruf for Roofers" data-sample="assets/samples/roofproof-sample.jpg">I roof</button>
-    <button class="finder-btn" data-app="iPruf for Cleaners" data-sample="assets/samples/cleaningproof-sample.jpg">I clean</button>
-    <button class="finder-btn" data-app="iPruf for Property" data-sample="assets/samples/propertyproof-sample.jpg">I manage property</button>
-    <button class="finder-btn" data-app="iPruf for Site Teams" data-sample="assets/samples/siteproof-sample.jpg">I observe sites</button>
-    <button class="finder-btn" data-app="iPruf for Delivery" data-sample="assets/samples/deliveryproof-sample.jpg">I deliver</button>
-    <button class="finder-btn" data-app="iPruf for Process Servers" data-sample="assets/samples/serveproof-sample.jpg">I serve papers</button>
-    <button class="finder-btn" data-app="iPruf for Punch Lists" data-sample="assets/samples/punchproof-sample.jpg">I punch-list</button>
-  </div>
-  <p id="finderResult" class="finder-result">Your match will appear here.</p>
-</section>
-
-<section id="pricing-calc">
-  <h2>What does your crew cost you today?</h2>
-  <p>If your current documentation tool charges about $63 per user/month, move the slider. iPruf AI Pro is $19.99 per person/month. This is a per-seat comparison before bundle discounts or your OpenAI usage.</p>
-  <label>Crew size: <strong id="crewCount">5</strong></label>
-  <input type="range" min="1" max="50" value="5" id="crewRange">
-  <div class="calc-grid">
-    <div class="calc-card"><h3>iPruf AI Pro</h3><p class="calc-num" id="iprufCost">$19.99/mo</p></div>
-    <div class="calc-card muted"><h3>At $63 per user</h3><p class="calc-num" id="incCost">$315/mo</p></div>
-    <div class="calc-card save"><h3>You keep</h3><p class="calc-num" id="saveCost">$215.05/mo</p></div>
-  </div>
-</section>
+</div>
 <script>
-const baRange=document.getElementById('baRange'), baBefore=document.getElementById('baBefore');
-function setBA(){ baBefore.style.width = baRange.value + '%'; }
-baRange.addEventListener('input', setBA); setBA();
-// Auto-play: sweep the slider left and right until the visitor grabs it; resume after a pause.
-const baReduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-let baHoldUntil = 0, baVisible = true;
-['pointerdown','input'].forEach(ev=>baRange.addEventListener(ev, ()=>{ baHoldUntil = Date.now() + 4000; }));
-if ('IntersectionObserver' in window) { new IntersectionObserver(e=>{ baVisible = e[0].isIntersecting; }).observe(baRange); }
-if (!baReduceMotion) { (function baTick(t){
-  if (baVisible && Date.now() > baHoldUntil) {
-    baRange.value = 50 - 42 * Math.cos(t / 1500);
-    setBA();
+// Stamp demo slider: drag to compare; auto-sweeps until grabbed, resumes after a pause.
+(function(){
+  var range=document.getElementById('baRange'),
+      before=document.getElementById('baBefore'),
+      divider=document.getElementById('baDivider');
+  function setBA(){
+    var v=+range.value;
+    before.style.clipPath='inset(0 '+(100-v)+'% 0 0)';
+    divider.style.left=v+'%';
   }
-  requestAnimationFrame(baTick);
-})(performance.now()); }
-const reports={
- en:{label:'AI Daily Report — draft for your approval', text:'Work recorded today: framing completed at Level 2, north elevation sheathing in progress. Two items noted for follow-up. Photos stamped at the site with time and location.'},
- es:{label:'Informe diario con IA — borrador para tu aprobación', text:'Trabajo registrado hoy: estructura completada en el Nivel 2, revestimiento de la elevación norte en curso. Dos puntos anotados para seguimiento. Fotos selladas en el sitio con hora y ubicación.'},
-};
-document.querySelectorAll('.lang-btn').forEach(b=>b.addEventListener('click',()=>{
- document.querySelectorAll('.lang-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active');
- const r=reports[b.dataset.lang]; document.getElementById('reportLabel').textContent=r.label; document.getElementById('reportText').textContent=r.text;
-}));
-const finderResult=document.getElementById('finderResult');
-document.querySelectorAll('.finder-btn').forEach(b=>b.addEventListener('click',()=>{
- finderResult.innerHTML = 'Your template: <strong>' + b.dataset.app + '</strong> — <a href="' + b.dataset.sample + '" target="_blank">see a sample report</a>. One app, every trade. Basic $9.99/mo, AI Pro $19.99/mo.';
-}));
-const crewRange=document.getElementById('crewRange');
-function money(n){ return '$' + n.toFixed(2); }
-function calc(){ const n=+crewRange.value; document.getElementById('crewCount').textContent=n;
- const ipruf=n*19.99, inc=n*63; document.getElementById('iprufCost').textContent=money(ipruf)+'/mo';
- document.getElementById('incCost').textContent=money(inc)+'/mo'; document.getElementById('saveCost').textContent=money(inc-ipruf)+'/mo'; }
-crewRange.addEventListener('input', calc); calc();
+  range.addEventListener('input',setBA); setBA();
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var holdUntil=0, visible=true;
+  ['pointerdown','input'].forEach(function(ev){
+    range.addEventListener(ev,function(){ holdUntil=Date.now()+4000; });
+  });
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(e){ visible=e[0].isIntersecting; }).observe(range);
+  }
+  if(!reduce){
+    (function tick(t){
+      if(visible && Date.now()>holdUntil){
+        range.value=50-42*Math.cos(t/1500);
+        setBA();
+      }
+      requestAnimationFrame(tick);
+    })(performance.now());
+  }
+})();
 </script>
-
 </body>
 </html>

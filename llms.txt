@@ -1,0 +1,54 @@
+# iPruf
+
+> iPruf is a pre-launch iPhone app that turns job photos and voice notes into stamped, customer-ready PDF reports for field crews. One app, ten trade templates. Captured. Stamped. Sent.
+
+## What it is
+
+- Field documentation app for owner-operators and small crews — the person capturing is the person sending the report. No dispatcher dashboard, no shared office workspace.
+- Core flow: Capture → Stamp → AI → Send.
+  - Capture: start a job with a short form; add photos, annotation, voice notes, optional crew selfie.
+  - Stamp: every exported photo carries date/time, GPS coordinates and a Google-Maps QR code, taken from the phone's time and location at capture. Original photos are never modified. Imported library photos are labeled "Imported" with the import time and place.
+  - AI (AI Pro): drafts a clean customer report from the photos and voice notes. The user reviews and approves before anything is sent. Custom AI instructions supported.
+  - Send: branded PDF with stamped photos attached; optional customer sign-off / approval code ("Customer acknowledged receipt of this report").
+- Record-only by design: iPruf records what was captured, when and where. It does not certify, verify, pass/fail, diagnose or value work.
+
+## Who it's for
+
+Ten trade templates in one app (pick at start, switch any time; each job keeps its template):
+
+- Contractors — daily jobsite AI reports
+- Service Techs (incl. HVAC) — service visits, data-plate summaries
+- Roofers — roof photo AI reports
+- Cleaners — before/after cleaning proof
+- Property — move-in/out condition reports
+- Site Teams — site observation AI reports
+- Delivery — proof of delivery + signature
+- Process Servers — stamped attempt logs
+- Punch Lists — room-by-room punch lists
+- General — any other field work
+
+## Pricing (Founding Pricing — locked for early users while we grow)
+
+- Free: 3 jobs with full export; after that, view-only in the app with SAMPLE-watermarked previews. Free count is per Apple ID and resets on subscribe.
+- Basic: $9.99/mo — unlimited jobs, clean PDF export, stamped photos, annotation, voice notes, checklists, customer sign-off, scheduling, period reports. Small "Made with iPruf" footer.
+- AI Pro: $19.99/mo — everything in Basic, plus AI-drafted customer reports, custom AI instructions, AI period summaries, and branding-only reports (no iPruf footer).
+- Pre-launch: no downloads sold on the website; at launch, subscriptions are billed by Apple through the App Store.
+
+## Data model (no iPruf server)
+
+- Jobs live in the user's own iCloud account (iCloud sign-in required). iPruf never sees user photos.
+- AI uses the user's own OpenAI API key (bring-your-own-key), stored in the phone's Keychain; OpenAI bills the user directly. Nothing is sent to AI without consent. One-time setup takes about 3 minutes.
+- Cancelling deletes nothing; jobs remain in the user's iCloud.
+
+## Languages
+
+English and Spanish, set independently for app screens, voice-note transcription, and report language (e.g., crew works in Spanish, customer receives an English report).
+
+## Company and links
+
+- iPruf is a product of VRITAS LLC, Santa Clara, California.
+- Contact / early access: support@ipruf.com (email with your trade to join the launch list)
+- Homepage: https://ipruf.com/
+- Support: https://ipruf.com/support.html
+- Terms of Use: https://ipruf.com/ipruf-terms.html
+- Privacy Policy: https://ipruf.com/ipruf-privacy-policy.html
