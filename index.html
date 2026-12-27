@@ -69,6 +69,31 @@ h1 .accent{color:var(--orange-dark)}
   border-radius:22px;border:3px solid var(--orange);box-shadow:0 18px 44px rgba(10,18,32,.16)}
 .caption{color:var(--slate);font-size:.85rem;text-align:center;margin:12px 4px 0}
 
+/* Early-access form */
+.signup{display:flex;flex-wrap:wrap;gap:10px;max-width:560px}
+.signup input[type=email],.signup select{font:inherit;font-size:1rem;color:var(--ink);
+  background:var(--card);border:1.5px solid var(--border);border-radius:999px;padding:13px 18px}
+.signup input[type=email]{flex:1 1 220px;min-width:0}
+.signup select{flex:0 1 auto;color:var(--slate)}
+.signup input[type=email]:focus,.signup select:focus{outline:2px solid var(--orange);outline-offset:1px;border-color:var(--orange)}
+.signup button{font:inherit;cursor:pointer;border:0}
+.btn-secondary{display:inline-block;background:var(--card);color:var(--ink);font-weight:700;font-size:1.02rem;
+  padding:13px 26px;border-radius:999px;text-decoration:none;border:2px solid var(--ink);
+  transition:background .15s ease,transform .15s ease}
+.btn-secondary:hover{background:var(--mist);transform:translateY(-1px)}
+.signup-msg{font-weight:700;color:#065F46;margin:14px 0 0}
+.hero-actions{margin-top:14px}
+
+/* Workflow strip */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.step{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.step img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.step .step-body{padding:14px 16px 16px}
+.step h3{margin:0 0 4px;font-size:1.02rem;letter-spacing:-.01em}
+.step h3 .n{color:var(--orange-dark)}
+.step p{margin:0;color:var(--slate);font-size:.92rem}
+.workflow-cta{margin-top:22px;text-align:center}
+
 /* Presenter */
 .presenter-media{margin:0 auto;width:min(760px,100%)}
 .presenter-media video{width:100%;aspect-ratio:16/9;display:block;background:#000;
@@ -126,6 +151,7 @@ footer p{margin:6px 0}
   .hero-grid{grid-template-columns:1fr;gap:30px}
   .hero-media{width:min(540px,100%)}
   .trades{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
   .plans{grid-template-columns:1fr}
   section{padding-top:44px}
 }
@@ -139,7 +165,7 @@ footer p{margin:6px 0}
   <header class="hero">
     <div class="topbar">
       <a class="wordmark" href="#">iPruf<span class="dot">.</span></a>
-      <a class="mini-cta" href="mailto:support@ipruf.com?subject=iPruf%20early%20access&amp;body=Please%20add%20me%20to%20the%20iPruf%20launch%20list.%0A%0AMy%20trade%3A%20">Get Early Access →</a>
+      <a class="mini-cta" href="#early-access">Get Early Access →</a>
     </div>
     <div class="hero-grid">
       <div>
@@ -147,8 +173,28 @@ footer p{margin:6px 0}
         <h1>Job photos in.<br>Customer report out.<br><span class="accent">60 seconds.</span></h1>
         <p class="sub">iPruf stamps every photo with time, GPS and a map QR, then AI drafts the report from your photos and voice notes. You approve. You send. Built for HVAC techs, roofers and contractors first — one app, ten trade templates.</p>
         <p class="price">From <strong>$9.99/mo</strong></p>
-        <a class="cta-btn" href="mailto:support@ipruf.com?subject=iPruf%20early%20access&amp;body=Please%20add%20me%20to%20the%20iPruf%20launch%20list.%0A%0AMy%20trade%3A%20">Get Early Access</a>
-        <p class="small">Founding Pricing is locked for early users. The button opens an email to us — no form, no third party.</p>
+        <!-- Early-access signup. Owner: set FORM_ENDPOINT in the script at the
+             bottom of this page to your form service endpoint (see MANIFEST). -->
+        <form class="signup" id="early-access" novalidate>
+          <input type="email" name="email" placeholder="you@company.com" autocomplete="email" required aria-label="Email address">
+          <select name="trade" aria-label="Your trade">
+            <option value="">Your trade</option>
+            <option>Contractors</option>
+            <option>Service Techs</option>
+            <option>Roofers</option>
+            <option>Cleaners</option>
+            <option>Property</option>
+            <option>Site Teams</option>
+            <option>Delivery</option>
+            <option>Process Servers</option>
+            <option>Punch Lists</option>
+            <option>General</option>
+          </select>
+          <button class="cta-btn" type="submit">Get Early Access</button>
+        </form>
+        <p class="signup-msg" id="signup-msg" hidden>You're on the list — we'll email you at launch.</p>
+        <p class="hero-actions"><a class="btn-secondary" href="assets/samples/ipruf-sample-report.pdf" target="_blank" rel="noopener">View Sample Report</a></p>
+        <p class="small">Founding Pricing is locked for early users. One email at launch. No spam.</p>
         <p class="flow">Capture <span>→</span> Stamp <span>→</span> AI <span>→</span> Send</p>
       </div>
       <figure class="hero-media" style="margin:0">
@@ -160,7 +206,36 @@ footer p{margin:6px 0}
     </div>
   </header>
 
-  <!-- 2 · STAMP DEMO -->
+  <!-- 2 · WORKFLOW + SAMPLE REPORT -->
+  <section id="workflow">
+    <h2>Photos and voice notes in. Branded report out.</h2>
+    <p class="lede">The whole job, documented before you leave the driveway — and a finished report your customer can actually read.</p>
+    <div class="steps">
+      <div class="step">
+        <img src="assets/workflow/step1.jpg" alt="Capturing job photos on an iPhone" loading="lazy">
+        <div class="step-body"><h3><span class="n">1.</span> Capture</h3>
+        <p>Start the job, take photos, talk through what you see.</p></div>
+      </div>
+      <div class="step">
+        <img src="assets/workflow/step2.jpg" alt="Photo stamped with date, time, GPS and a map QR" loading="lazy">
+        <div class="step-body"><h3><span class="n">2.</span> Stamp</h3>
+        <p>Every exported photo carries date, time, GPS and a map QR.</p></div>
+      </div>
+      <div class="step">
+        <img src="assets/workflow/step3.jpg" alt="AI drafting the customer report from photos and voice notes" loading="lazy">
+        <div class="step-body"><h3><span class="n">3.</span> AI drafts</h3>
+        <p>Your photos and voice notes become a clean customer report.</p></div>
+      </div>
+      <div class="step">
+        <img src="assets/workflow/step4.jpg" alt="Approving and sending the finished PDF report" loading="lazy">
+        <div class="step-body"><h3><span class="n">4.</span> You approve &amp; send</h3>
+        <p>Check it, tap send — branded PDF, stamped photos attached.</p></div>
+      </div>
+    </div>
+    <p class="workflow-cta"><a class="btn-secondary" href="assets/samples/ipruf-sample-report.pdf" target="_blank" rel="noopener">View Sample Report (PDF)</a></p>
+  </section>
+
+  <!-- 3 · STAMP DEMO -->
   <section id="stamp">
     <h2>Every photo carries its proof.</h2>
     <p class="lede">Drag the slider. Date, time, GPS and a Google-Maps QR on every exported photo — the original stays untouched, and imported photos are labeled “Imported.”</p>
@@ -289,6 +364,53 @@ footer p{margin:6px 0}
       requestAnimationFrame(tick);
     })(performance.now());
   }
+})();
+</script>
+<script>
+// ============================================================
+// EARLY-ACCESS FORM — OWNER ACTION REQUIRED (one-time, ~5 min)
+// 1. Create a free form at formspree.io (or Zoho Forms) that
+//    emails submissions to support@ipruf.com.
+// 2. Paste its endpoint URL between the quotes below, e.g.
+//    "https://formspree.io/f/abcdwxyz"
+// Until then the form falls back to opening a prefilled email,
+// so signups keep working either way.
+// ============================================================
+var FORM_ENDPOINT = "REPLACE_WITH_ENDPOINT";
+
+(function(){
+  var form = document.getElementById('early-access');
+  var msg  = document.getElementById('signup-msg');
+  if(!form) return;
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = form.email.value.trim();
+    var trade = form.trade.value;
+    if(!email || email.indexOf('@') < 1){ form.email.focus(); return; }
+    if(FORM_ENDPOINT === "REPLACE_WITH_ENDPOINT"){
+      // Fallback: prefilled email to support@ipruf.com
+      var body = "Please add me to the iPruf launch list.\n\nMy trade: " + (trade || "") +
+                 "\nMy email: " + email;
+      window.location.href = "mailto:support@ipruf.com?subject=" +
+        encodeURIComponent("iPruf early access") + "&body=" + encodeURIComponent(body);
+      return;
+    }
+    var btn = form.querySelector('button[type=submit]');
+    btn.disabled = true; btn.textContent = "Sending…";
+    fetch(FORM_ENDPOINT, {
+      method: "POST",
+      headers: {"Content-Type": "application/json", "Accept": "application/json"},
+      body: JSON.stringify({email: email, trade: trade, source: "ipruf.com early access"})
+    }).then(function(r){
+      if(!r.ok) throw new Error("form endpoint returned " + r.status);
+      form.hidden = true;
+      msg.hidden = false;
+    }).catch(function(){
+      btn.disabled = false; btn.textContent = "Get Early Access";
+      msg.hidden = false;
+      msg.textContent = "That didn't go through — email us at support@ipruf.com and we'll add you.";
+    });
+  });
 })();
 </script>
 </body>
