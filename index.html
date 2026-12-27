@@ -403,7 +403,7 @@ var FORM_ENDPOINT = "https://formspree.io/f/xoewybnn";
       body: JSON.stringify({email: email, trade: trade, source: "ipruf.com early access"})
     }).then(function(r){
       if(!r.ok) throw new Error("form endpoint returned " + r.status);
-      form.hidden = true;
+      form.style.display = "none";
       msg.hidden = false;
     }).catch(function(){
       btn.disabled = false; btn.textContent = "Get Early Access";
