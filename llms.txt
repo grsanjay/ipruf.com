@@ -5,10 +5,10 @@
 ## What it is
 
 - Field documentation app for owner-operators and small crews — the person capturing is the person sending the report. No dispatcher dashboard, no shared office workspace.
-- Core flow: Capture → Stamp → AI → Send.
+- Core flow: Capture → Stamp → AI → Send. In the app: "Add more, or Done." Each job section is a card with an Add button (Edit once it has data); inside a section, a locked view with Photo / Voice / Text, and Preview / Send always pinned at the bottom.
   - Capture: start a job with a short form; add photos, annotation, voice notes, optional crew selfie.
   - Stamp: every exported photo carries date/time, GPS coordinates and a Google-Maps QR code, taken from the phone's time and location at capture. Original photos are never modified. Imported library photos are labeled "Imported" with the import time and place.
-  - AI (AI Pro): drafts a clean customer report from the photos and voice notes. The user reviews and approves before anything is sent. Custom AI instructions supported.
+  - AI: Core includes built-in Apple Intelligence AI (on-device, iPhone 15 Pro or newer, iOS 26) that drafts a clean customer report from voice and typed notes — no key, no account; it cannot see photos. Vision adds advanced AI that also sees photos (captions, before/after compare, long/period summaries, custom instructions) via the user's own OpenAI key, on any iPhone. Sales line: "Core writes from your words. Vision also sees your photos." The user reviews and approves before anything is sent.
   - Send: branded PDF with stamped photos attached; optional customer sign-off / approval code ("Customer acknowledged receipt of this report").
 - Record-only by design: iPruf records what was captured, when and where. It does not certify, verify, pass/fail, diagnose or value work.
 
@@ -29,15 +29,15 @@ Ten trade templates in one app (pick at start, switch any time; each job keeps i
 
 ## Pricing (Founding Pricing — locked for early users while we grow)
 
-- Free: 3 jobs with full export; after that, view-only in the app with SAMPLE-watermarked previews. Free count is per Apple ID and resets on subscribe.
-- Basic: $9.99/mo — unlimited jobs, clean PDF export, stamped photos, annotation, voice notes, checklists, customer sign-off, scheduling, period reports. Small "Made with iPruf" footer.
-- AI Pro: $19.99/mo — everything in Basic, plus AI-drafted customer reports, custom AI instructions, AI period summaries, and branding-only reports (no iPruf footer).
+- 7-day free trial: starts with no charge and no card, tied to the Apple ID (survives reinstall). After day 7, export pauses until subscription; data stays viewable, nothing is deleted.
+- Core: $9.99/mo — unlimited jobs, clean PDF export, stamped photos, annotation, voice notes, checklists, customer sign-off, scheduling, period reports, plus built-in Apple Intelligence AI that writes the report from voice/typed notes on-device (iPhone 15 Pro or newer; no key, no account). Small "Made with iPruf" footer on the PDF.
+- Vision: $19.99/mo — everything in Core, plus advanced AI that also sees photos (captions, before/after compare, long/period summaries, custom AI instructions) using the user's own OpenAI key (typical use a few dollars a month, billed by OpenAI), works on any iPhone, and branding-only reports (no iPruf footer).
 - Pre-launch: no downloads sold on the website; at launch, subscriptions are billed by Apple through the App Store.
 
 ## Data model (no iPruf server)
 
 - Jobs live in the user's own iCloud account (iCloud sign-in required). iPruf never sees user photos.
-- AI uses the user's own OpenAI API key (bring-your-own-key), stored in the phone's Keychain; OpenAI bills the user directly. Nothing is sent to AI without consent. One-time setup takes about 3 minutes.
+- Core AI is Apple Intelligence on-device: notes never leave the phone, no key or account needed. Vision AI uses the user's own OpenAI API key (bring-your-own-key), stored in the phone's Keychain; OpenAI bills the user directly. Nothing is sent to AI without consent. One-time key setup takes about 3 minutes.
 - Cancelling deletes nothing; jobs remain in the user's iCloud.
 
 ## Languages
